@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTIT CourseReg 2.0 — Cổng Đăng Ký Học Phần Thông Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Institutional Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="7" fill="#C8102E"/>
+            <path d="M8 19.5V8.5H14.2C16.7 8.5 18.2 9.8 18.2 12C18.2 14.2 16.7 15.5 14.2 15.5H11V19.5H8ZM11 13H13.9C14.9 13 15.4 12.6 15.4 12C15.4 11.4 14.9 11 13.9 11H11V13Z" fill="#FFFFFF"/>
+            <circle cx="20.5" cy="18.5" r="2.5" fill="#FDE047"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">PTIT CourseReg <span class="version-pill">2.0</span></div>
+          <div class="brand-sub">Học viện Công nghệ Bưu chính Viễn thông • Kỳ II 2026–2027</div>
+        </div>
+      </div>
+
+      <!-- Persona Switcher + Student Badge -->
+      <div class="header-actions">
+        <div class="persona-switch" role="group" aria-label="Chuyển đổi hồ sơ sinh viên demo">
+          <span class="persona-label">Hồ sơ demo:</span>
+          <button type="button" class="persona-btn active" data-persona="minhanh" id="btn-persona-minhanh">
+            Nguyễn Minh Anh (K24 CNĐPT)
+          </button>
+          <button type="button" class="persona-btn" data-persona="vietnam" id="btn-persona-vietnam">
+            Bùi Viết Nam (K23 CNTT)
+          </button>
+        </div>
+        <div class="live-status" title="Hệ thống đang hoạt động bình thường">
+          <span class="status-dot"></span>
+          <span>Cổng chuẩn bị: Mở trước 7 ngày</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Screen Interactive Stepper -->
+    <nav class="stepper-bar" aria-label="Các bước đăng ký học phần">
+      <div class="stepper-inner">
+        <button type="button" class="step-tab active" data-step="1" id="tab-step-1">
+          <span class="step-num">1</span>
+          <span class="step-meta">
+            <span class="step-name">Gợi ý lộ trình học kỳ</span>
+            <span class="step-desc">Lọc khung đào tạo &amp; môn tiên quyết</span>
+          </span>
+        </button>
+        <div class="step-connector" aria-hidden="true"></div>
+        <button type="button" class="step-tab" data-step="2" id="tab-step-2">
+          <span class="step-num">2</span>
+          <span class="step-meta">
+            <span class="step-name">Giỏ học phần &amp; Lịch</span>
+            <span class="step-desc">Ưu tiên 1 – Dự phòng 2 trực quan</span>
+          </span>
+          <span class="cart-badge" id="header-cart-count">4</span>
+        </button>
+        <div class="step-connector" aria-hidden="true"></div>
+        <button type="button" class="step-tab" data-step="3" id="tab-step-3">
+          <span class="step-num">3</span>
+          <span class="step-meta">
+            <span class="step-name">Phòng chờ ảo</span>
+            <span class="step-desc">Hàng chờ minh bạch, không cần F5</span>
+          </span>
+        </button>
+        <div class="step-connector" aria-hidden="true"></div>
+        <button type="button" class="step-tab" data-step="4" id="tab-step-4">
+          <span class="step-num">4</span>
+          <span class="step-meta">
+            <span class="step-name">Xác nhận 1 chạm</span>
+            <span class="step-desc">Kết quả tức thì &amp; đồng bộ lịch</span>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== SCREEN 1: GỢI Ý LỘ TRÌNH HỌC KỲ ==================== -->
+    <section class="screen active" id="screen-1" aria-labelledby="s1-heading">
+      <div class="screen-top">
+        <div>
+          <h1 id="s1-heading" class="page-title">Gợi ý lộ trình học kỳ II (2026–2027)</h1>
+          <p class="page-subtitle" id="persona-summary">
+            Đang hiển thị khung đào tạo ngành <strong>Công nghệ Đa phương tiện (Năm 2)</strong> — Mục tiêu: Gom lịch 3,5 ngày/tuần, không trùng thực hành studio.
+          </p>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-label">Tín chỉ tích lũy</span>
+            <span class="kpi-value mono" id="kpi-accumulated">54 / 135</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Đề xuất kỳ này</span>
+            <span class="kpi-value mono">14 – 18 TC</span>
+          </div>
+          <div class="kpi-box kpi-highlight">
+            <span class="kpi-label">Trong giỏ hiện tại</span>
+            <span class="kpi-value mono" id="s1-cart-credits">12 TC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="toolbar-card">
+        <div class="filter-pills" role="tablist" aria-label="Lọc theo loại học phần">
+          <button type="button" class="filter-pill active" data-filter="all">Tất cả học phần</button>
+          <button type="button" class="filter-pill" data-filter="required">Bắt buộc theo kỳ</button>
+          <button type="button" class="filter-pill" data-filter="prereq">Có điều kiện tiên quyết</button>
+          <button type="button" class="filter-pill" data-filter="elective">Tự chọn chuyên ngành</button>
+          <button type="button" class="filter-pill" data-filter="retake">Học cải thiện / Vượt</button>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="course-search" placeholder="Tìm mã môn hoặc tên học phần (VD: INT1332, Web...)" aria-label="Tìm kiếm học phần" />
+        </div>
+      </div>
+
+      <!-- Iteration #2 Callout Banner -->
+      <div class="info-callout">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+        </svg>
+        <span>
+          <strong>Cải tiến sau kiểm thử (Iteration):</strong> Di chuột hoặc chạm vào các nhãn <em>"Cần tiên quyết"</em> để xem hộp chú thích tự động (Tooltip) giải thích rõ mã môn cần hoàn thành trước khi đăng ký.
+        </span>
+      </div>
+
+      <!-- Course List Table/Cards -->
+      <div class="course-grid" id="s1-course-list">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="screen-footer-bar">
+        <div class="footer-summary">
+          Đã chọn <strong id="s1-selected-count" class="mono">4</strong> học phần (<strong id="s1-selected-tc" class="mono">12</strong> tín chỉ) vào Giỏ chuẩn bị.
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-goto-step-2">
+          Tiếp tục: Xếp lịch &amp; Chọn lớp dự phòng
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: GIỎ HỌC PHẦN & THỜI KHÓA BIỂU TRỰC QUAN ==================== -->
+    <section class="screen" id="screen-2" aria-labelledby="s2-heading">
+      <div class="screen-top">
+        <div>
+          <h1 id="s2-heading" class="page-title">Giỏ học phần &amp; Thời khóa biểu trực quan</h1>
+          <p class="page-subtitle">
+            Soạn trước tối đa 3 phương án trước giờ mở cổng 7 ngày. Hệ thống tự động kiểm tra trùng tiết theo thời gian thực.
+          </p>
+        </div>
+        <!-- SCAMPER Modify: 3 Schedule Plans -->
+        <div class="plan-switcher" role="group" aria-label="Chọn phương án thời khóa biểu">
+          <span class="plan-label">Phương án lưu sẵn:</span>
+          <button type="button" class="plan-btn active" data-plan="PA1">PA1 (Gom 3,5 ngày)</button>
+          <button type="button" class="plan-btn" data-plan="PA2">PA2 (Học sáng)</button>
+          <button type="button" class="plan-btn" data-plan="PA3">PA3 (Tự chọn)</button>
+        </div>
+      </div>
+
+      <!-- Conflict Alert Banner (Hidden unless conflict exists) -->
+      <div class="conflict-banner hidden" id="conflict-banner" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+          <path d="M12 9v4"/><path d="M12 17h.01"/>
+        </svg>
+        <div id="conflict-banner-text"></div>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Left Panel: Cart & Class Group Selector -->
+        <div class="cart-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Giỏ học phần (<span id="s2-cart-count" class="mono">4</span> môn • <span id="s2-cart-tc" class="mono">12</span> TC)</h2>
+              <p class="panel-sub">Chọn <strong>Ưu tiên 1</strong> và <strong>Dự phòng 2</strong> cho từng môn</p>
+            </div>
+          </div>
+
+          <!-- Iteration #1 Fix: Quick Filter for Non-conflicting classes -->
+          <label class="smart-filter-toggle" for="toggle-no-conflict">
+            <input type="checkbox" id="toggle-no-conflict" checked />
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">
+              <strong>Chỉ hiển thị các lớp không trùng lịch đã chọn</strong>
+              <span class="toggle-hint">Cải tiến sau Test: Giảm rối mắt khi chọn lớp dự phòng</span>
+            </span>
+          </label>
+
+          <div class="cart-list" id="s2-cart-list">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Right Panel: Visual Weekly Timetable Grid -->
+        <div class="timetable-panel">
+          <div class="panel-header timetable-header">
+            <div>
+              <h2 class="panel-title">Thời khóa biểu trực quan theo tuần</h2>
+              <p class="panel-sub">Cập nhật tức thì khi đổi nhóm lớp • Tự động báo đỏ khi trùng tiết</p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch swatch-p1"></span>Ưu tiên 1</span>
+              <span class="legend-item"><span class="legend-swatch swatch-p2"></span>Dự phòng 2 (xem thử)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-conflict"></span>Trùng lịch</span>
+            </div>
+          </div>
+
+          <div class="timetable-wrap">
+            <table class="timetable" aria-label="Thời khóa biểu tuần">
+              <thead>
+                <tr>
+                  <th class="col-period">Tiết</th>
+                  <th>Thứ 2</th>
+                  <th>Thứ 3</th>
+                  <th>Thứ 4</th>
+                  <th>Thứ 5</th>
+                  <th>Thứ 6</th>
+                  <th>Thứ 7</th>
+                </tr>
+              </thead>
+              <tbody id="timetable-body">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="timetable-footer">
+            <label class="preview-backup-check">
+              <input type="checkbox" id="toggle-preview-backup" />
+              <span>Hiển thị khung nét đứt cho các lớp <strong>Dự phòng 2</strong> trên lịch</span>
+            </label>
+            <div class="timetable-stats" id="timetable-stats">
+              Số ngày đến trường: <strong class="mono">4 ngày/tuần</strong> • 0 xung đột
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-footer-bar">
+        <button type="button" class="btn btn-secondary" id="btn-back-step-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+          </svg>
+          Quay lại chọn thêm môn
+        </button>
+        <div class="footer-right-group">
+          <span class="ready-pill" id="cart-ready-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            Giỏ hợp lệ • Đã có lớp dự phòng
+          </span>
+          <button type="button" class="btn btn-primary btn-lg btn-cta-strong" id="btn-goto-step-3">
+            Vào Phòng chờ ảo (Mô phỏng Giờ G 12:00)
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: PHÒNG CHỜ ẢO MINH BẠCH ==================== -->
+    <section class="screen" id="screen-3" aria-labelledby="s3-heading">
+      <div class="queue-container">
+        <div class="queue-card">
+          <div class="queue-top-badge">
+            <span class="ws-pulse"></span>
+            Kết nối WebSocket trực tiếp • Không cần nhấn F5
+          </div>
+
+          <h1 id="s3-heading" class="queue-title">Phòng chờ ảo thông minh (Smart Waiting Room)</h1>
+          <p class="queue-desc">
+            Hệ thống đang phân luồng lưu lượng giờ cao điểm theo thứ tự công bằng (FIFO). Bạn sẽ được tự động chuyển sang trang <strong>Xác nhận 1 chạm</strong> ngay khi đến lượt.
+          </p>
+
+          <div class="queue-metrics">
+            <div class="queue-metric-main">
+              <span class="qm-label">Vị trí của bạn trong hàng chờ</span>
+              <div class="qm-number mono">
+                <span id="queue-pos">120</span>
+                <span class="qm-total">/ 1.500</span>
+              </div>
+            </div>
+            <div class="queue-metric-side">
+              <div class="qm-sub-box">
+                <span class="qm-label">Thời gian chờ dự kiến</span>
+                <span class="qm-sub-val mono" id="queue-eta">25 giây</span>
+              </div>
+              <div class="qm-sub-box">
+                <span class="qm-label">Trạng thái máy chủ PTIT</span>
+                <span class="qm-sub-val text-success">Ổn định (42ms)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="queue-progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" id="queue-progressbar">
+            <div class="queue-progress-header">
+              <span id="queue-status-text">Đang xử lý lượt sinh viên phía trước...</span>
+              <span class="mono" id="queue-percent">92%</span>
+            </div>
+            <div class="queue-track">
+              <div class="queue-fill" id="queue-fill" style="width: 92%"></div>
+            </div>
+          </div>
+
+          <!-- Mini Cart Preview inside Queue -->
+          <div class="queue-cart-preview">
+            <div class="qcp-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="m9 14 2 2 4-4"/>
+              </svg>
+              Giỏ học phần đã sẵn sàng gửi 1 chạm (<span id="q-cart-count" class="mono">4</span> môn):
+            </div>
+            <div class="qcp-chips" id="queue-cart-chips">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <!-- Demo Controls for Presenter -->
+          <div class="queue-actions">
+            <button type="button" class="btn btn-secondary" id="btn-restart-queue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              Chạy lại mô phỏng
+            </button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-skip-queue">
+              Tua nhanh đến lượt ngay
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: XÁC NHẬN 1 CHẠM & KẾT QUẢ TỨC THÌ ==================== -->
+    <section class="screen" id="screen-4" aria-labelledby="s4-heading">
+      <!-- Pre-Submit State -->
+      <div id="s4-pre-submit">
+        <div class="submit-hero-card">
+          <div class="turn-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            Đã đến lượt của bạn! Phiên chốt giữ chỗ trong <span class="mono" id="session-timer">04:58</span>
+          </div>
+          <h1 id="s4-heading" class="page-title">Xác nhận đăng ký giỏ học phần (1 chạm)</h1>
+          <p class="page-subtitle">
+            Kiểm tra nhanh danh sách môn ưu tiên và lớp dự phòng trước khi bấm gửi toàn bộ giỏ chỉ với một thao tác duy nhất.
+          </p>
+
+          <!-- Test Scenario Toggle from Report Section 2.6 -->
+          <div class="scenario-box">
+            <label class="scenario-toggle" for="toggle-test-scenario">
+              <input type="checkbox" id="toggle-test-scenario" checked />
+              <div>
+                <strong>Kịch bản kiểm thử giả lập (Mục 2.6 Báo cáo):</strong>
+                <span>"1 môn ưu tiên hết chỗ đúng giây thứ 10 sau khi mở cổng" → Hệ thống tự động kích hoạt Lớp dự phòng 2 không trùng lịch.</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="review-table-wrap">
+            <table class="review-table">
+              <thead>
+                <tr>
+                  <th>Mã HP</th>
+                  <th>Tên học phần</th>
+                  <th>TC</th>
+                  <th>Ưu tiên 1 (PA1)</th>
+                  <th>Dự phòng 2 (PA2)</th>
+                  <th>Sĩ số thực tế</th>
+                </tr>
+              </thead>
+              <tbody id="s4-review-tbody">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="one-click-bar">
+            <button type="button" class="btn btn-secondary" id="btn-back-step-2">
+              Chỉnh sửa giỏ học phần
+            </button>
+            <button type="button" class="btn btn-cta-confirm" id="btn-one-click-submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Xác nhận giỏ học phần (1 chạm)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Submit Instant Result State -->
+      <div id="s4-result" class="hidden">
+        <div class="result-banner">
+          <div class="result-banner-left">
+            <div class="result-icon-circle">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="result-title">Hoàn tất đăng ký học phần trong 1 phút 42 giây!</h2>
+              <p class="result-sub" id="result-summary-text">
+                Đăng ký thành công 4/4 học phần (12 tín chỉ) • 0 lỗi trùng lịch • 1 môn tự động chuyển sang lớp dự phòng an toàn.
+              </p>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="btn-sync-calendar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Đồng bộ lịch về điện thoại (.ics)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-demo">
+              Chạy lại từ đầu
+            </button>
+          </div>
+        </div>
+
+        <!-- Comparison Metrics Card (Old vs New) -->
+        <div class="impact-grid">
+          <div class="impact-card">
+            <span class="impact-label">Thời gian thao tác giờ G</span>
+            <div class="impact-compare">
+              <span class="old-val">12–15 phút</span>
+              <span class="arrow-sep">→</span>
+              <span class="new-val mono">&lt; 2 phút</span>
+            </div>
+          </div>
+          <div class="impact-card">
+            <span class="impact-label">Số lần bấm F5 / Văng phiên</span>
+            <div class="impact-compare">
+              <span class="old-val">40+ lần</span>
+              <span class="arrow-sep">→</span>
+              <span class="new-val mono">0 lần</span>
+            </div>
+          </div>
+          <div class="impact-card">
+            <span class="impact-label">Xử lý lớp hết chỗ đột ngột</span>
+            <div class="impact-compare">
+              <span class="old-val">Tự tìm lại tay</span>
+              <span class="arrow-sep">→</span>
+              <span class="new-val">Tự chuyển PA2</span>
+            </div>
+          </div>
+          <div class="impact-card">
+            <span class="impact-label">Xung đột lịch học</span>
+            <div class="impact-compare">
+              <span class="old-val">61% gặp lỗi</span>
+              <span class="arrow-sep">→</span>
+              <span class="new-val mono">0 xung đột</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Rows -->
+        <div class="result-list-card">
+          <div class="panel-header">
+            <h3 class="panel-title">Chi tiết trạng thái đăng ký từng học phần</h3>
+            <div class="legend-row">
+              <span class="status-pill pill-success">Thành công (Ưu tiên 1)</span>
+              <span class="status-pill pill-fallback">Đã chuyển lớp dự phòng</span>
+              <span class="status-pill pill-waitlist">Danh sách chờ FIFO</span>
+            </div>
+          </div>
+          <div id="s4-result-list" class="result-items">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sync Calendar Modal -->
+  <div class="modal-backdrop hidden" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="sync-modal-title">Đồng bộ thời khóa biểu về điện thoại</h3>
+        <button type="button" class="icon-close-btn" id="btn-close-modal" aria-label="Đóng hộp thoại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-desc">
+        Lịch học chính thức kỳ II (2026–2027) đã sẵn sàng đồng bộ sang <strong>Google Calendar</strong>, <strong>Apple Calendar</strong> hoặc ứng dụng <strong>S-Link PTIT</strong> kèm nhắc lịch trước 15 phút.
+      </p>
+      <div class="sync-options">
+        <button type="button" class="sync-opt-btn" id="btn-download-ics">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <div>
+            <strong>Tải tệp lịch chuẩn (.ics)</strong>
+            <span>Mở trực tiếp bằng Google Calendar / Outlook / iPhone</span>
+          </div>
+        </button>
+        <button type="button" class="sync-opt-btn" id="btn-push-slink">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          <div>
+            <strong>Gửi thông báo về App Sinh viên PTIT</strong>
+            <span>Bật cảnh báo tự động nếu có lớp mở thêm chỗ trống</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
