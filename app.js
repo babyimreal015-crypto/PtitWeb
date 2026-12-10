@@ -748,10 +748,16 @@ function renderResults() {
   const tc = totalCartCredits();
 
   const p = PERSONAS[state.persona];
-  document.getElementById('result-summary-text').textContent =
-    `Sinh viên ${p.name} (${p.studentId}) • Thành công ${state.cart.length}/${state.cart.length} học phần (${tc} tín chỉ) • 0 lỗi trùng lịch • ${simulateFull ? '1 môn tự động chuyển sang lớp dự phòng an toàn.' : 'Tất cả đều khớp Ưu tiên 1.'}`;
+  const waitlistCourse = {
+    code: 'INT1448',
+    name: 'Phát triển Ứng dụng Di động & Tương tác',
+    credits: 3
+  };
 
-  listEl.innerHTML = state.cart.map((item, idx) => {
+  document.getElementById('result-summary-text').textContent =
+    `Sinh viên ${p.name} (${p.studentId}) • Thành công ${state.cart.length}/${state.cart.length} môn chính (${tc} tín chỉ) • 0 lỗi trùng lịch • ${simulateFull ? '1 môn tự chuyển lớp dự phòng • 1 môn tự chọn vào Danh sách chờ FIFO (#3).' : 'Tất cả đều khớp Ưu tiên 1.'}`;
+
+  const mainRows = state.cart.map((item, idx) => {
     const c = getCourse(item.code);
     const g1 = getGroup(item.code, item.p1);
     const g2 = getGroup(item.code, item.p2);
@@ -778,6 +784,24 @@ function renderResults() {
       </div>
     `;
   }).join('');
+
+  const waitlistRow = simulateFull ? `
+    <div class="result-row state-waitlist">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="cc-code">${waitlistCourse.code}</span>
+          <strong>${waitlistCourse.name}</strong>
+          <span class="cc-groups-info">(${waitlistCourse.credits} TC • Môn tự chọn bổ sung)</span>
+        </div>
+        <div class="result-row-note">
+          Cả Nhóm <strong>N01</strong> (Ưu tiên 1) và Nhóm <strong>N02</strong> (Dự phòng 2) đều đã kín sĩ số (60/60) → Hệ thống tự động xếp bạn vào <strong>Danh sách chờ FIFO (Vị trí #3)</strong> và sẽ tự đăng ký ngay khi có người hủy môn hoặc mở thêm lớp.
+        </div>
+      </div>
+      <span class="status-pill pill-waitlist">Danh sách chờ FIFO (#3)</span>
+    </div>
+  ` : '';
+
+  listEl.innerHTML = mainRows + waitlistRow;
 }
 
 function downloadICS() {

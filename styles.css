@@ -1661,6 +1661,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   background: #FFFDF7;
 }
 
+.result-row.state-waitlist {
+  border-left: 4px solid var(--info);
+  background: #F8FAFF;
+}
+
 .result-row-note {
   margin-top: 4px;
   font-size: 0.82rem;
