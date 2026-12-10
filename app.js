@@ -666,7 +666,7 @@ function startQueueSimulation() {
   const updateUI = () => {
     const pos = Math.max(0, state.queuePos);
     const pct = Math.min(100, Math.round(((1500 - pos) / 1500) * 100));
-    const eta = Math.max(0, Math.ceil(pos / 5));
+    const eta = Math.max(0, Math.ceil(pos / 12));
 
     document.getElementById('queue-pos').textContent = pos;
     document.getElementById('queue-eta').textContent = `${eta} giây`;
@@ -679,7 +679,7 @@ function startQueueSimulation() {
       clearInterval(state.queueTimer);
       setTimeout(() => {
         if (state.currentStep === 3) goToStep(4);
-      }, 650);
+      }, 800);
     } else {
       document.getElementById('queue-status-text').textContent = 'Đang xử lý lượt sinh viên phía trước...';
     }
@@ -687,9 +687,9 @@ function startQueueSimulation() {
 
   updateUI();
   state.queueTimer = setInterval(() => {
-    state.queuePos = Math.max(0, state.queuePos - 24);
+    state.queuePos = Math.max(0, state.queuePos - 6);
     updateUI();
-  }, 650);
+  }, 500);
 }
 
 // ==================== SCREEN 4: ONE-CLICK CONFIRM ====================
@@ -815,7 +815,15 @@ document.addEventListener('DOMContentLoaded', () => {
   loadCustomStudents();
   initCartForPersona('minhanh');
   renderPersonaList();
-  renderScreen1();
+  const params = new URLSearchParams(window.location.search);
+  const initStep = Number(params.get('step')) || 1;
+  if (params.get('submitted') === '1') state.submitted = true;
+  if (params.get('previewBackup') === '1') state.previewBackupOnGrid = true;
+  if (initStep >= 1 && initStep <= 4) {
+    goToStep(initStep);
+  } else {
+    renderScreen1();
+  }
 
   // Close open tooltips when clicking outside
   document.addEventListener('click', () => {
