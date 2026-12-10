@@ -27,15 +27,20 @@
         </div>
       </div>
 
-      <!-- Persona Switcher + Student Badge -->
+      <!-- Persona Switcher + Add Student -->
       <div class="header-actions">
-        <div class="persona-switch" role="group" aria-label="Chuyển đổi hồ sơ sinh viên demo">
-          <span class="persona-label">Hồ sơ demo:</span>
-          <button type="button" class="persona-btn active" data-persona="minhanh" id="btn-persona-minhanh">
-            Nguyễn Minh Anh (K24 CNĐPT)
-          </button>
-          <button type="button" class="persona-btn" data-persona="vietnam" id="btn-persona-vietnam">
-            Bùi Viết Nam (K23 CNTT)
+        <div class="persona-switch" role="group" aria-label="Chuyển đổi hoặc thêm hồ sơ sinh viên">
+          <span class="persona-label">Sinh viên:</span>
+          <div class="persona-list" id="persona-list">
+            <button type="button" class="persona-btn active" data-persona="minhanh">
+              Nguyễn Minh Anh (K24 CNĐPT)
+            </button>
+            <button type="button" class="persona-btn" data-persona="vietnam">
+              Bùi Viết Nam (K23 CNTT)
+            </button>
+          </div>
+          <button type="button" class="persona-add-btn" id="btn-open-add-student">
+            + Thêm sinh viên
           </button>
         </div>
         <div class="live-status" title="Hệ thống đang hoạt động bình thường">
@@ -499,6 +504,63 @@
       </div>
     </section>
   </main>
+
+  <!-- Add Student Modal -->
+  <div class="modal-backdrop hidden" id="student-modal" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="student-modal-title">Thêm hồ sơ sinh viên đăng ký</h3>
+        <button type="button" class="icon-close-btn" id="btn-close-student-modal" aria-label="Đóng hộp thoại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-desc">
+        Tạo hồ sơ sinh viên PTIT mới để tự chọn môn, xếp lịch trực quan và chạy thử quy trình đăng ký 1 chạm.
+      </p>
+      <form id="add-student-form" class="student-form">
+        <div class="form-row">
+          <label for="stu-name">Họ và tên sinh viên <span class="req">*</span></label>
+          <input type="text" id="stu-name" placeholder="VD: Bùi Việt Anh" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="stu-id">Mã sinh viên (MSV) <span class="req">*</span></label>
+            <input type="text" id="stu-id" placeholder="VD: B24DCGA002" required />
+          </div>
+          <div class="form-row">
+            <label for="stu-year">Khóa / Năm học</label>
+            <select id="stu-year">
+              <option value="Năm 1 (K26)">Năm 1 (K26)</option>
+              <option value="Năm 2 (K25)" selected>Năm 2 (K25)</option>
+              <option value="Năm 3 (K24)">Năm 3 (K24)</option>
+              <option value="Năm 4 (K23)">Năm 4 (K23)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="stu-major">Ngành đào tạo</label>
+          <select id="stu-major">
+            <option value="Công nghệ Đa phương tiện">Công nghệ Đa phương tiện</option>
+            <option value="Công nghệ Thông tin">Công nghệ Thông tin</option>
+            <option value="An toàn Thông tin">An toàn Thông tin</option>
+            <option value="Kỹ thuật Điện tử Viễn thông">Kỹ thuật Điện tử Viễn thông</option>
+            <option value="Quản trị Kinh doanh">Quản trị Kinh doanh</option>
+            <option value="Công nghệ Tài chính (Fintech)">Công nghệ Tài chính (Fintech)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="stu-goal">Mục tiêu xếp lịch (tùy chọn)</label>
+          <input type="text" id="stu-goal" placeholder="VD: Học đúng tiến độ, tránh học ca tối, không trùng lịch thực hành" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-student">Hủy</button>
+          <button type="submit" class="btn btn-primary">Tạo hồ sơ &amp; Đăng ký ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Sync Calendar Modal -->
   <div class="modal-backdrop hidden" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">

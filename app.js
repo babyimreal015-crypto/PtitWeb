@@ -14,20 +14,77 @@ const DAY_NAMES = {
 
 const PERSONAS = {
   minhanh: {
+    id: 'minhanh',
     name: 'Nguyễn Minh Anh',
+    studentId: 'B24DCPT018',
+    shortLabel: 'Nguyễn Minh Anh (K24 CNĐPT)',
     major: 'Công nghệ Đa phương tiện (Năm 2)',
     accumulated: '54 / 135',
-    summary: 'Đang hiển thị khung đào tạo ngành <strong>Công nghệ Đa phương tiện (Năm 2)</strong> — Mục tiêu: Gom lịch 3,5 ngày/tuần để đi làm thêm thiết kế, không trùng thực hành studio.',
-    defaultCart: ['MUL1315', 'INT1332', 'SKD1111', 'MUL1320']
+    summary: 'Hồ sơ: <strong>Nguyễn Minh Anh (B24DCPT018)</strong> • Ngành <strong>Công nghệ Đa phương tiện (Năm 2)</strong> — Mục tiêu: Gom lịch 3,5 ngày/tuần để đi làm thêm thiết kế, không trùng thực hành studio.',
+    defaultCart: ['MUL1315', 'INT1332', 'SKD1111', 'MUL1320'],
+    isCustom: false
   },
   vietnam: {
+    id: 'vietnam',
     name: 'Bùi Viết Nam',
+    studentId: 'B23DCCN112',
+    shortLabel: 'Bùi Viết Nam (K23 CNTT)',
     major: 'Công nghệ Thông tin (Năm 3)',
     accumulated: '92 / 150',
-    summary: 'Đang hiển thị khung đào tạo ngành <strong>Công nghệ Thông tin (Năm 3)</strong> — Mục tiêu: Học vượt chuyên ngành + học cải thiện 2 môn cơ sở ngành, đảm bảo đủ môn tiên quyết làm đồ án.',
-    defaultCart: ['INT1434', 'INT1306', 'INT1332', 'SKD1111']
+    summary: 'Hồ sơ: <strong>Bùi Viết Nam (B23DCCN112)</strong> • Ngành <strong>Công nghệ Thông tin (Năm 3)</strong> — Mục tiêu: Học vượt chuyên ngành + học cải thiện 2 môn cơ sở ngành, đảm bảo đủ môn tiên quyết làm đồ án.',
+    defaultCart: ['INT1434', 'INT1306', 'INT1332', 'SKD1111'],
+    isCustom: false
   }
 };
+
+function loadCustomStudents() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('ptit_custom_students') || '[]');
+    saved.forEach(s => { PERSONAS[s.id] = s; });
+  } catch (_) {}
+}
+
+function saveCustomStudents() {
+  try {
+    const customs = Object.values(PERSONAS).filter(p => p.isCustom);
+    localStorage.setItem('ptit_custom_students', JSON.stringify(customs));
+  } catch (_) {}
+}
+
+function renderPersonaList() {
+  const listEl = document.getElementById('persona-list');
+  if (!listEl) return;
+  listEl.innerHTML = Object.values(PERSONAS).map(p => `
+    <button type="button" class="persona-btn ${state.persona === p.id ? 'active' : ''}" data-persona="${p.id}">
+      <span>${p.shortLabel}</span>
+      ${p.isCustom ? `<span class="persona-del" data-del-persona="${p.id}" title="Xóa hồ sơ này" aria-label="Xóa ${p.name}">×</span>` : ''}
+    </button>
+  `).join('');
+
+  listEl.querySelectorAll('.persona-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const delId = e.target.dataset?.delPersona;
+      if (delId) {
+        e.stopPropagation();
+        delete PERSONAS[delId];
+        saveCustomStudents();
+        if (state.persona === delId) {
+          state.persona = 'minhanh';
+          initCartForPersona('minhanh');
+        }
+        renderPersonaList();
+        goToStep(state.currentStep);
+        showToast('Đã xóa hồ sơ sinh viên tùy chỉnh');
+        return;
+      }
+      state.persona = btn.dataset.persona;
+      initCartForPersona(state.persona);
+      renderPersonaList();
+      goToStep(state.currentStep);
+      showToast(`Đã chuyển hồ sơ sang ${PERSONAS[state.persona].name} (${PERSONAS[state.persona].studentId})`);
+    });
+  });
+}
 
 const COURSES = [
   {
@@ -676,8 +733,9 @@ function renderResults() {
   const listEl = document.getElementById('s4-result-list');
   const tc = totalCartCredits();
 
+  const p = PERSONAS[state.persona];
   document.getElementById('result-summary-text').textContent =
-    `Đăng ký thành công ${state.cart.length}/${state.cart.length} học phần (${tc} tín chỉ) • 0 lỗi trùng lịch • ${simulateFull ? '1 môn tự động chuyển sang lớp dự phòng an toàn.' : 'Tất cả đều khớp Ưu tiên 1.'}`;
+    `Sinh viên ${p.name} (${p.studentId}) • Thành công ${state.cart.length}/${state.cart.length} học phần (${tc} tín chỉ) • 0 lỗi trùng lịch • ${simulateFull ? '1 môn tự động chuyển sang lớp dự phòng an toàn.' : 'Tất cả đều khớp Ưu tiên 1.'}`;
 
   listEl.innerHTML = state.cart.map((item, idx) => {
     const c = getCourse(item.code);
@@ -740,7 +798,9 @@ function downloadICS() {
 
 // ==================== GLOBAL EVENT BINDINGS ====================
 document.addEventListener('DOMContentLoaded', () => {
+  loadCustomStudents();
   initCartForPersona('minhanh');
+  renderPersonaList();
   renderScreen1();
 
   // Close open tooltips when clicking outside
@@ -748,16 +808,52 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-tooltip-wrap].open').forEach(el => el.classList.remove('open'));
   });
 
-  // Persona Switcher
-  document.querySelectorAll('.persona-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.persona = btn.dataset.persona;
-      initCartForPersona(state.persona);
-      goToStep(state.currentStep);
-      showToast(`Đã chuyển hồ sơ demo sang ${PERSONAS[state.persona].name}`);
-    });
+  // Add Student Modal
+  const stuModal = document.getElementById('student-modal');
+  const openStuModal = () => {
+    stuModal.classList.remove('hidden');
+    document.getElementById('stu-name').focus();
+  };
+  const closeStuModal = () => stuModal.classList.add('hidden');
+
+  document.getElementById('btn-open-add-student').addEventListener('click', openStuModal);
+  document.getElementById('btn-close-student-modal').addEventListener('click', closeStuModal);
+  document.getElementById('btn-cancel-student').addEventListener('click', closeStuModal);
+  stuModal.addEventListener('click', e => {
+    if (e.target === stuModal) closeStuModal();
+  });
+
+  document.getElementById('add-student-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('stu-name').value.trim();
+    const studentId = document.getElementById('stu-id').value.trim().toUpperCase();
+    const year = document.getElementById('stu-year').value;
+    const major = document.getElementById('stu-major').value;
+    const goal = document.getElementById('stu-goal').value.trim() || 'Học đúng tiến độ, tối ưu lịch tuần không trùng tiết.';
+
+    if (!name || !studentId) return;
+
+    const id = 'stu_' + Date.now();
+    const isMedia = major.includes('Đa phương tiện');
+    PERSONAS[id] = {
+      id,
+      name,
+      studentId,
+      shortLabel: `${name} (${studentId})`,
+      major: `${major} (${year})`,
+      accumulated: year.includes('Năm 1') ? '16 / 135' : year.includes('Năm 2') ? '48 / 135' : year.includes('Năm 3') ? '86 / 145' : '118 / 145',
+      summary: `Hồ sơ: <strong>${name} (${studentId})</strong> • Ngành <strong>${major} (${year})</strong> — Mục tiêu: ${goal}`,
+      defaultCart: isMedia ? ['MUL1315', 'SKD1111', 'MUL1320'] : ['INT1332', 'INT1434', 'SKD1111'],
+      isCustom: true
+    };
+    saveCustomStudents();
+    state.persona = id;
+    initCartForPersona(id);
+    renderPersonaList();
+    closeStuModal();
+    e.target.reset();
+    goToStep(1);
+    showToast(`Đã tạo hồ sơ sinh viên ${name} (${studentId})!`);
   });
 
   // Stepper Tabs
