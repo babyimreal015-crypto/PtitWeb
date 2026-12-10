@@ -17,7 +17,7 @@ const PERSONAS = {
     id: 'minhanh',
     name: 'Nguyễn Minh Anh',
     studentId: 'B24DCPT018',
-    shortLabel: 'Nguyễn Minh Anh (K24 CNĐPT)',
+    shortLabel: 'Nguyễn Minh Anh (D24 CNĐPT)',
     major: 'Công nghệ Đa phương tiện (Năm 2)',
     accumulated: '54 / 135',
     summary: 'Hồ sơ: <strong>Nguyễn Minh Anh (B24DCPT018)</strong> • Ngành <strong>Công nghệ Đa phương tiện (Năm 2)</strong> — Mục tiêu: Gom lịch 3,5 ngày/tuần để đi làm thêm thiết kế, không trùng thực hành studio.',
@@ -28,7 +28,7 @@ const PERSONAS = {
     id: 'vietnam',
     name: 'Bùi Viết Nam',
     studentId: 'B23DCCN112',
-    shortLabel: 'Bùi Viết Nam (K23 CNTT)',
+    shortLabel: 'Bùi Viết Nam (D23 CNTT)',
     major: 'Công nghệ Thông tin (Năm 3)',
     accumulated: '92 / 150',
     summary: 'Hồ sơ: <strong>Bùi Viết Nam (B23DCCN112)</strong> • Ngành <strong>Công nghệ Thông tin (Năm 3)</strong> — Mục tiêu: Học vượt chuyên ngành + học cải thiện 2 môn cơ sở ngành, đảm bảo đủ môn tiên quyết làm đồ án.',
@@ -87,6 +87,20 @@ function renderPersonaList() {
 }
 
 const COURSES = [
+  {
+    code: 'GAM1310',
+    name: 'Thiết kế & Phát triển Game (Unity Engine)',
+    credits: 3,
+    category: 'required',
+    categoryLabel: 'Chuyên ngành Game',
+    dept: 'Khoa Đa phương tiện',
+    prereq: { met: true, text: 'Đã đạt: INT1332 - Lập trình hướng đối tượng (Điểm: B+)' },
+    groups: [
+      { id: 'N01', day: 2, start: 7, len: 2, room: 'Lab Game 301-A3', lecturer: 'TS. Nguyễn Quang Minh', enrolled: 48, cap: 50 },
+      { id: 'N02', day: 4, start: 7, len: 2, room: 'Lab Game 302-A3', lecturer: 'ThS. Trần Hoàng Long', enrolled: 34, cap: 50 },
+      { id: 'N03', day: 6, start: 3, len: 2, room: 'Lab Game 301-A3', lecturer: 'ThS. Trần Hoàng Long', enrolled: 28, cap: 50 }
+    ]
+  },
   {
     code: 'MUL1315',
     name: 'Thiết kế đồ họa tương tác & UI/UX',
@@ -834,6 +848,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!name || !studentId) return;
 
     const id = 'stu_' + Date.now();
+    const isGame = major.includes('Game');
     const isMedia = major.includes('Đa phương tiện');
     PERSONAS[id] = {
       id,
@@ -843,7 +858,11 @@ document.addEventListener('DOMContentLoaded', () => {
       major: `${major} (${year})`,
       accumulated: year.includes('Năm 1') ? '16 / 135' : year.includes('Năm 2') ? '48 / 135' : year.includes('Năm 3') ? '86 / 145' : '118 / 145',
       summary: `Hồ sơ: <strong>${name} (${studentId})</strong> • Ngành <strong>${major} (${year})</strong> — Mục tiêu: ${goal}`,
-      defaultCart: isMedia ? ['MUL1315', 'SKD1111', 'MUL1320'] : ['INT1332', 'INT1434', 'SKD1111'],
+      defaultCart: isGame
+        ? ['GAM1310', 'MUL1315', 'INT1332', 'SKD1111']
+        : isMedia
+          ? ['MUL1315', 'SKD1111', 'MUL1320']
+          : ['INT1332', 'INT1434', 'SKD1111'],
       isCustom: true
     };
     saveCustomStudents();
