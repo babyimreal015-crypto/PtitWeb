@@ -229,7 +229,7 @@ const state = {
   expandedDetails: {},
   cart: [], // [{ code, p1: 'N01', p2: 'N02' }]
   queueTimer: null,
-  queuePos: 120,
+  queuePos: 900,
   sessionTimer: null,
   sessionSeconds: 298,
   submitted: false
@@ -651,7 +651,7 @@ function renderTimetableGrid(conflicts) {
 // ==================== SCREEN 3: VIRTUAL QUEUE ====================
 function startQueueSimulation() {
   clearInterval(state.queueTimer);
-  state.queuePos = 120;
+  state.queuePos = 900;
 
   document.getElementById('q-cart-count').textContent = state.cart.length;
   document.getElementById('queue-cart-chips').innerHTML = state.cart.map(item => `
@@ -666,7 +666,7 @@ function startQueueSimulation() {
   const updateUI = () => {
     const pos = Math.max(0, state.queuePos);
     const pct = Math.min(100, Math.round(((1500 - pos) / 1500) * 100));
-    const eta = Math.max(0, Math.ceil(pos / 12));
+    const eta = Math.max(0, Math.ceil(pos / 90));
 
     document.getElementById('queue-pos').textContent = pos;
     document.getElementById('queue-eta').textContent = `${eta} giây`;
@@ -687,7 +687,7 @@ function startQueueSimulation() {
 
   updateUI();
   state.queueTimer = setInterval(() => {
-    state.queuePos = Math.max(0, state.queuePos - 6);
+    state.queuePos = Math.max(0, state.queuePos - 45);
     updateUI();
   }, 500);
 }
